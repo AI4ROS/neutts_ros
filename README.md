@@ -6,6 +6,7 @@ ROS 2 packages for [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-
 
 - `neutts_vendor`: builds and installs the pinned `libneutts` C runtime, text data, built-in voices and upstream license notices.
 - `neutts_ros`: lifecycle node exposing `/say` (`audio_common_msgs/action/TTS`), `/audio`, and optional `/clone_voice` service.
+- `neutts_demos`: voice-cloning demo client and bundled Spanish reference WAV.
 - `neutts_bringup`: launch files and parameter files.
 
 ## Build
@@ -15,7 +16,7 @@ From the ROS 2 workspace root:
 ```shell
 vcs import src < src/neutts_ros/dependencies.repos
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select neutts_vendor neutts_ros neutts_bringup
+colcon build
 source install/setup.bash
 ```
 
@@ -54,6 +55,29 @@ ros2 service call /clone_voice neutts_ros/srv/CloneVoice \
 ```
 
 Then launch with `voice.path` set to the returned `.mtv` path, `voice.transcript` to the transcript, and `voice.language` to the language. The voice encoder is downloaded automatically when `cloning.enabled` is `true`. The WAV recording should be 5-8 seconds of clean speech; the loader accepts 8/16/24/32-bit PCM or 32/64-bit IEEE float, mono or multi-channel, at 8-192 kHz.
+
+## Voice cloning demo
+
+The demo waits for speech from the microphone, records up to 10 seconds, trims leading/trailing silence and long pauses, prompts you to say the Spanish transcript, clones the voice in memory, and leaves it active for `/say`. It does not play anything automatically:
+
+```shell
+ros2 launch neutts_bringup neutts_cloning_demo.launch.py
+```
+
+If you do not have a microphone, use the bundled Spanish (Spain) reference audio instead:
+
+```shell
+ros2 launch neutts_bringup neutts_cloning_demo.launch.py use_microphone:=false
+```
+
+The launch arguments `voice_name`, `record_seconds`, `transcript`, `language`, `play_text`, `launch_audio_player`, and `channels` can be overridden. `audio_common/audio_player_node` is launched by default so you can send a `/say` goal manually and hear the cloned voice; set `play_text` if you want the demo to say something automatically, or `launch_audio_player:=false` to disable playback. The recording and cloned voice are handled in memory by the demo; use `/clone_voice` with `temporary: false` (default) if you want to persist a `.mtv` file.
+
+Then, send a goal to test it:
+
+```shell
+ros2 action send_goal /say audio_common_msgs/action/TTS \
+  "{'text': 'Hola.'}"
+```
 
 ## Parameters
 

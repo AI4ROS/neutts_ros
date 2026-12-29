@@ -952,6 +952,7 @@ WARN_LOGFILE =
 INPUT = README.md \
     neutts_ros \
     neutts_vendor \
+    neutts_demos \
     neutts_bringup
 
 # This tag can be used to specify the character encoding of the source files

@@ -1279,9 +1279,8 @@ void NeuttsNode::handle_clone_voice(
   response->success = false;
   response->warnings = 0;
 
-  const std::string audio_path = expand_user(request->audio_path);
-  if (audio_path.empty()) {
-    response->message = "audio_path is required";
+  if (request->temporary && !request->activate) {
+    response->message = "temporary requires activate=true";
     return;
   }
 
@@ -1295,14 +1294,35 @@ void NeuttsNode::handle_clone_voice(
   }
 
   WavData wav;
-  std::string wav_error;
-  if (!load_wav_mono(audio_path, wav, wav_error)) {
-    response->message = wav_error;
-    return;
+  if (!request->samples.empty()) {
+    if (request->sample_rate < 8000 || request->sample_rate > 192000) {
+      response->message =
+          "samples require a sample_rate between 8000 and 192000 Hz";
+      return;
+    }
+    wav.sample_rate = request->sample_rate;
+    wav.samples.assign(request->samples.begin(), request->samples.end());
+  } else {
+    const std::string audio_path = expand_user(request->audio_path);
+    if (audio_path.empty()) {
+      response->message = "audio_path or samples is required";
+      return;
+    }
+    std::string wav_error;
+    if (!load_wav_mono(audio_path, wav, wav_error)) {
+      response->message = wav_error;
+      return;
+    }
   }
 
   std::string output_path;
-  if (!request->output_path.empty()) {
+  if (request->temporary) {
+    const auto now =
+        std::chrono::steady_clock::now().time_since_epoch().count();
+    output_path = (std::filesystem::temp_directory_path() /
+                   ("neutts_voice_" + std::to_string(now) + ".mtv"))
+                      .string();
+  } else if (!request->output_path.empty()) {
     output_path = expand_user(request->output_path);
   } else {
     if (!valid_voice_name(request->name)) {
@@ -1352,16 +1372,61 @@ void NeuttsNode::handle_clone_voice(
     const char *last_error = neutts_last_error();
     response->message =
         last_error != nullptr ? last_error : "Failed to create voice";
+    if (request->temporary) {
+      std::error_code ec;
+      std::filesystem::remove(output_path, ec);
+    }
+    return;
+  }
+
+  bool activated = false;
+  uint32_t open_warnings = 0;
+  std::string activation_error;
+  if (request->activate) {
+    neutts_voice *new_voice = nullptr;
+    const neutts_status open_status = neutts_voice_open_ex(
+        this->model_, output_path.c_str(), request->transcript.c_str(),
+        language.c_str(), &new_voice, &open_warnings);
+    if (open_status == NEUTTS_OK) {
+      if (this->voice_ != nullptr) {
+        neutts_voice_close(this->voice_);
+      }
+      this->voice_ = new_voice;
+      this->resolved_voice_path_ =
+          request->temporary ? std::string() : output_path;
+      this->voice_transcript_ = request->transcript;
+      this->voice_language_ = language;
+      activated = true;
+    } else {
+      const char *last_error = neutts_last_error();
+      activation_error =
+          last_error != nullptr ? last_error : "Failed to open cloned voice";
+    }
+  }
+
+  if (request->temporary) {
+    std::error_code ec;
+    std::filesystem::remove(output_path, ec);
+  }
+
+  if (request->activate && !activated) {
+    response->message =
+        "Cloned voice created but could not be activated: " + activation_error;
     return;
   }
 
   response->success = true;
-  response->voice_path = output_path;
-  response->warnings = warnings;
-  response->message = "Cloned voice saved to " + output_path;
-  if (warnings != 0) {
+  response->warnings = warnings | open_warnings;
+  if (request->temporary) {
+    response->voice_path.clear();
+    response->message = "Cloned voice ready in memory (not saved)";
+  } else {
+    response->voice_path = output_path;
+    response->message = "Cloned voice saved to " + output_path;
+  }
+  if (response->warnings != 0) {
     response->message +=
-        " (warnings: " + describe_voice_warnings(warnings) + ")";
+        " (warnings: " + describe_voice_warnings(response->warnings) + ")";
   }
 }
 
