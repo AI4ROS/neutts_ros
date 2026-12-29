@@ -924,7 +924,7 @@ NeuttsNode::on_activate(const rclcpp_lifecycle::State &) {
       std::bind(&NeuttsNode::handle_accepted, this, _1));
 
   if (this->cloning_enabled_) {
-    this->clone_service_ = this->create_service<neutts_ros::srv::CloneVoice>(
+    this->clone_service_ = this->create_service<neutts_msgs::srv::CloneVoice>(
         "clone_voice",
         std::bind(&NeuttsNode::handle_clone_voice, this, _1, _2));
   } else {
@@ -1273,8 +1273,8 @@ void NeuttsNode::execute_callback(
 }
 
 void NeuttsNode::handle_clone_voice(
-    const std::shared_ptr<neutts_ros::srv::CloneVoice::Request> request,
-    std::shared_ptr<neutts_ros::srv::CloneVoice::Response> response) {
+    const std::shared_ptr<neutts_msgs::srv::CloneVoice::Request> request,
+    std::shared_ptr<neutts_msgs::srv::CloneVoice::Response> response) {
 
   response->success = false;
   response->warnings = 0;

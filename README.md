@@ -4,6 +4,7 @@ ROS 2 packages for [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-
 
 ## Packages
 
+- `neutts_msgs`: ROS 2 service interfaces, including `CloneVoice`.
 - `neutts_vendor`: builds and installs the pinned `libneutts` C runtime, text data, built-in voices and upstream license notices.
 - `neutts_ros`: lifecycle node exposing `/say` (`audio_common_msgs/action/TTS`), `/audio`, and optional `/clone_voice` service.
 - `neutts_demos`: voice-cloning demo client and bundled Spanish reference WAV.
@@ -50,7 +51,7 @@ Optional voice cloning:
 
 ```shell
 ros2 launch neutts_bringup neutts_cloning.launch.py
-ros2 service call /clone_voice neutts_ros/srv/CloneVoice \
+ros2 service call /clone_voice neutts_msgs/srv/CloneVoice \
   "{name: 'my_voice', audio_path: '/tmp/me.wav', transcript: 'Every word I say in the recording.', language: 'en'}"
 ```
 

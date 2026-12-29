@@ -12,13 +12,9 @@ find_package(rclcpp_action REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(ament_index_cpp REQUIRED)
 find_package(audio_common_msgs REQUIRED)
+find_package(neutts_msgs REQUIRED)
 find_package(neutts_vendor REQUIRED)
 find_package(huggingface_hub_cpp REQUIRED)
-find_package(rosidl_default_generators REQUIRED)
-
-rosidl_generate_interfaces(${PROJECT_NAME}
-  srv/CloneVoice.srv
-)
 
 include_directories(include)
 
@@ -29,9 +25,6 @@ add_executable(neutts_node
   src/neutts_ros/wav_loader.cpp
 )
 
-rosidl_get_typesupport_target(cpp_typesupport_target
-  ${PROJECT_NAME} rosidl_typesupport_cpp)
-
 target_link_libraries(neutts_node
   rclcpp::rclcpp
   rclcpp_action::rclcpp_action
@@ -40,12 +33,13 @@ target_link_libraries(neutts_node
   huggingface_hub_cpp::huggingface_hub_cpp
   neutts_vendor::neutts_lib
   ${audio_common_msgs_TARGETS}
-  "${cpp_typesupport_target}"
+  ${neutts_msgs_TARGETS}
 )
 
 # Export dependencies
 ament_export_dependencies(neutts_vendor)
 ament_export_dependencies(huggingface_hub_cpp)
+ament_export_dependencies(neutts_msgs)
 
 # Install
 install(TARGETS

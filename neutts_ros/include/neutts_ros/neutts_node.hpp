@@ -38,7 +38,7 @@
 
 #include "audio_common_msgs/action/tts.hpp"
 #include "audio_common_msgs/msg/audio_stamped.hpp"
-#include "neutts_ros/srv/clone_voice.hpp"
+#include "neutts_msgs/srv/clone_voice.hpp"
 
 #include <neutts.h>
 
@@ -111,7 +111,7 @@ private:
   rclcpp::Publisher<audio_common_msgs::msg::AudioStamped>::SharedPtr
       player_pub_;
   rclcpp_action::Server<TTS>::SharedPtr action_server_;
-  rclcpp::Service<neutts_ros::srv::CloneVoice>::SharedPtr clone_service_;
+  rclcpp::Service<neutts_msgs::srv::CloneVoice>::SharedPtr clone_service_;
 
   rclcpp_action::GoalResponse
   handle_goal(const rclcpp_action::GoalUUID &uuid,
@@ -131,8 +131,8 @@ private:
   uint64_t resolve_seed();
 
   void handle_clone_voice(
-      const std::shared_ptr<neutts_ros::srv::CloneVoice::Request> request,
-      std::shared_ptr<neutts_ros::srv::CloneVoice::Response> response);
+      const std::shared_ptr<neutts_msgs::srv::CloneVoice::Request> request,
+      std::shared_ptr<neutts_msgs::srv::CloneVoice::Response> response);
 };
 
 } // namespace neutts_ros

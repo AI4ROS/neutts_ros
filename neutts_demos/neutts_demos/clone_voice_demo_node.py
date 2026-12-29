@@ -38,7 +38,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 
-from neutts_ros.srv import CloneVoice
+from neutts_msgs.srv import CloneVoice
 
 
 class CloneVoiceDemoNode(Node):

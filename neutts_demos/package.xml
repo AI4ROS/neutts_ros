@@ -9,7 +9,7 @@
     <buildtool_depend>ament_cmake</buildtool_depend>
     <depend>ament_index_python</depend>
     <depend>audio_common_msgs</depend>
-    <depend>neutts_ros</depend>
+    <depend>neutts_msgs</depend>
     <depend>rclpy</depend>
     <export>
         <build_type>ament_cmake</build_type>
