@@ -1,0 +1,68 @@
+// Copyright (c) 2026 Miguel Ángel González Santamarta
+//
+// MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to
+// deal in the Software without restriction, including without limitation the
+// rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+// sell copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+// FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+// IN THE SOFTWARE.
+
+#include <memory>
+
+#include "neutts_ros/neutts_node.hpp"
+#include "rclcpp/rclcpp.hpp"
+
+using namespace neutts_ros;
+
+int main(int argc, char *argv[]) {
+
+  rclcpp::init(argc, argv);
+
+  using CallbackReturn =
+      rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn;
+
+  auto node = std::make_shared<NeuttsNode>();
+
+  CallbackReturn cb_return_code = CallbackReturn::FAILURE;
+
+  node->configure(cb_return_code);
+  if (cb_return_code != CallbackReturn::SUCCESS) {
+    RCLCPP_FATAL(rclcpp::get_logger("neutts_main"),
+                 "Failed to configure neutts_node");
+    rclcpp::shutdown();
+    return 1;
+  }
+
+  node->activate(cb_return_code);
+  if (cb_return_code != CallbackReturn::SUCCESS) {
+    RCLCPP_FATAL(rclcpp::get_logger("neutts_main"),
+                 "Failed to activate neutts_node");
+    rclcpp::shutdown();
+    return 1;
+  }
+
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(node->get_node_base_interface());
+
+  executor.spin();
+
+  executor.remove_node(node->get_node_base_interface());
+  node.reset();
+
+  rclcpp::shutdown();
+
+  return 0;
+}

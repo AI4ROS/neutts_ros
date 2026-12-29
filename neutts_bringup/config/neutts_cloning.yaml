@@ -1,0 +1,32 @@
+# NeuTTS with the optional voice cloning service enabled
+neutts_node:
+  ros__parameters:
+    chunk: 512
+    frame_id: ""
+
+    model:
+      repo: "unileon-robotics/neutts-mini-1"
+      backbone_filename: "neutts-backbone-q8_0.gguf"
+      backbone_path: ""
+      decoder_filename: "neutts-decoder-q8_0.gguf"
+      decoder_path: ""
+      encoder_filename: "neutts-voice-encoder-q8_0.gguf"
+      encoder_path: ""
+      data_dir: ""
+      voices_dir: ""
+      n_threads: 0
+      telemetry: false
+
+    voice:
+      name: "arthur"
+      path: ""
+      transcript: ""
+      language: ""
+
+    synthesis:
+      seed: -1
+      sentences: true
+
+    cloning:
+      enabled: true
+      save_dir: "~/.cache/neutts/voices"

@@ -1,0 +1,11 @@
+# Clone a voice from a WAV recording and save it as a .mtv voice file.
+string name         # Voice name; used when output_path is empty
+string audio_path   # Path to a WAV recording (5-8 s of clean speech works best)
+string transcript   # Every word said in the recording
+string language     # ISO 639-1 code, e.g. "en", "es", "de"
+string output_path  # Optional .mtv output path; defaults to <cloning.save_dir>/<name>.mtv
+---
+bool success
+string message
+string voice_path   # Path of the saved .mtv file on success
+uint32 warnings     # Bitmask of NEUTTS_VOICE_WARN_* from neutts_voice_create_ex
