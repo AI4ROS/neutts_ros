@@ -18,25 +18,13 @@ This repository provides a set of ROS 2 packages to integrate [NeuTTS Mini 1](ht
 
 ## Table of Contents
 
-1. [Packages](#packages)
-2. [Installation](#installation)
-3. [Docker](#docker)
-4. [Usage](#usage)
-5. [Interfaces](#interfaces)
-6. [Params](#params)
-7. [Models](#models)
-8. [Demos](#demos)
-9. [License](#license)
-
-## Packages
-
-| Package          | Description                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------- |
-| `neutts_msgs`    | ROS 2 service interfaces, including `CloneVoice`                                             |
-| `neutts_vendor`  | Builds and exports the pinned `libneutts` C runtime, text data, built-in voices and licenses |
-| `neutts_ros`     | `neutts_node`, a lifecycle TTS node exposing `/say`, `/audio` and `/clone_voice`             |
-| `neutts_bringup` | Launch files and parameter files                                                             |
-| `neutts_demos`   | Voice-cloning demo client and bundled Spanish reference audio                                |
+1. [Installation](#installation)
+2. [Docker](#docker)
+3. [Usage](#usage)
+4. [Interfaces](#interfaces)
+5. [Params](#params)
+6. [Models](#models)
+7. [Demos](#demos)
 
 ## Installation
 
@@ -176,7 +164,3 @@ Then, send a goal to test it:
 ```shell
 ros2 action send_goal /say audio_common_msgs/action/TTS "{'text': 'Hola.'}"
 ```
-
-## License
-
-The wrapper packages in this repository are MIT licensed (see `LICENSE`). The vendored NeuTTS runtime and model files remain under the upstream [NeuTTS Open License v1.1](https://github.com/neuphonic/neutts/blob/v2.1.0/LICENSE); a copy is installed under `share/neutts_vendor/licenses/`.
