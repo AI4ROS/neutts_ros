@@ -1,0 +1,19 @@
+<map id="neutts_ros::NeuttsNode" name="neutts_ros::NeuttsNode">
+<area shape="rect" id="Node000001" title="ROS 2 lifecycle node exposing NeuTTS Mini 1 as a TTS action server." alt="" coords="649,383,807,408"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="295,8,494,34"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="484,3,521,3,558,8,594,19,627,39,647,65,665,104,695,206,716,310,728,382,722,382,711,310,690,207,660,106,643,67,623,43,592,24,557,13,520,9,484,9"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="354,59,434,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="450,69,550,76,596,85,627,99,658,131,682,168,700,209,712,251,726,328,729,382,724,382,721,329,707,252,695,211,677,171,653,134,623,103,594,90,550,82,450,75"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="356,339,433,364"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="449,358,518,368,649,384,648,390,518,373,448,363"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="36,327,160,368"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="176,346,355,348,355,354,175,351"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="310,391,479,432"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="494,417,559,418,625,414,673,406,674,412,625,420,559,423,494,422"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,392,191,433"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="206,410,309,409,309,414,206,415"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="329,456,460,482"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="475,462,548,454,624,439,666,424,701,406,704,411,668,428,626,444,549,459,476,468"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="354,505,435,531"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="450,515,534,505,580,495,624,479,651,463,677,443,714,406,718,410,680,447,654,467,626,484,582,500,535,511,451,520"/>
+</map>

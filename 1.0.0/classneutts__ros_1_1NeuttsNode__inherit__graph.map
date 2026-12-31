@@ -1,0 +1,5 @@
+<map id="neutts_ros::NeuttsNode" name="neutts_ros::NeuttsNode">
+<area shape="rect" id="Node000001" title="ROS 2 lifecycle node exposing NeuTTS Mini 1 as a TTS action server." alt="" coords="26,79,184,105"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,205,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,46,108,79,102,79,102,46"/>
+</map>
